@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>논문 검색 메인</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Noto Sans KR", sans-serif;
+}
+
+body{
+  background:#f4f6f9;
+}
+
+/* =========================
+   HEADER
+========================= */
+header{
+  position:relative;
+  background:linear-gradient(135deg,#3b82f6,#1e40af);
+  border-bottom:1px solid #ddd;
+  z-index:100;
+}
+
+.top-bar{
+  display:flex;
+  align-items:center;
+  padding:18px 60px;
+  gap:20px;
+}
+
+/* 왼쪽: 로고 */
+.logo{
+  flex:0 0 auto;
+  font-size:26px;
+  font-weight:800;
+  color:white;
+  letter-spacing:-0.3px;
+}
+
+/* 중앙: 메뉴 */
+nav{
+  flex:1 1 auto;
+  display:flex;
+  justify-content:center;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:28px;
+}
+
+nav a{
+  text-decoration:none;
+  color:white;
+  font-size:20px;
+  font-weight:700;
+  padding:18px 6px;
+  display:block;
+  position:relative;
+  opacity:0.95;
+}
+
+nav a:hover,
+nav a:focus{
+  opacity:1;
+}
+
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:10px;
+  width:0%;
+  height:3px;
+  background:rgba(255,255,255,0.9);
+  transition:0.25s;
+  border-radius:999px;
+}
+
+nav a:hover::after,
+nav a:focus::after{
+  width:100%;
+}
+
+/* 오른쪽: 로그인 */
+.auth{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.auth a{
+  text-decoration:none;
+  color:white;
+  font-weight:700;
+  font-size:16px;
+  padding:10px 14px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.35);
+  background:rgba(255,255,255,0.08);
+  transition:0.2s;
+}
+
+.auth a:hover,
+.auth a:focus{
+  background:rgba(255,255,255,0.16);
+  border-color:rgba(255,255,255,0.55);
+}
+
+/* =========================
+   MEGA MENU (중앙 정렬)
+========================= */
+.mega-menu{
+  position:absolute;
+  left:0;
+  width:100%;
+  background:#fff;
+  overflow:hidden;
+  max-height:0;
+  transition:0.35s ease;
+  border-top:1px solid #eee;
+  box-shadow:0 10px 24px rgba(0,0,0,0.08);
+}
+
+/* 메뉴 영역에 hover/focus 되었을 때만 열림 */
+nav:hover + .mega-menu,
+nav:focus-within + .mega-menu,
+.mega-menu:hover{
+  max-height:460px;
+}
+
+/* 중앙 정렬 래퍼 */
+.mega-container{
+  max-width:1200px;
+  margin:0 auto;
+  padding:26px 60px 30px 60px;
+}
+
+/* 중앙 정렬 그리드 */
+.mega-inner{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(160px, 200px));
+  justify-content:center;   /* ★ 중앙 정렬 */
+  gap:18px;                 /* ★ 간격 좁힘 */
+}
+
+.mega-inner h4{
+  margin-bottom:10px;
+  font-size:15px;
+  color:#111827;
+}
+
+.mega-inner ul{
+  list-style:none;
+}
+
+.mega-inner li{
+  color:#4b5563;
+  font-size:14px;
+  padding:7px 10px;
+  border-radius:8px;
+  transition:0.15s;
+  cursor:pointer;
+}
+
+.mega-inner li:hover{
+  background:#f3f4f6;
+  color:#111827;
+}
+
+/* =========================
+   SLIDE (자동 캐러셀)
+========================= */
+.carousel{
+  margin:40px 60px 20px 60px;
+  border-radius:12px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 10px 26px rgba(0,0,0,0.10);
+  background:linear-gradient(135deg,#3b82f6,#1e40af);
+}
+
+.carousel-track{
+  display:flex;
+  width:100%;
+  transform:translateX(0%);
+  transition:transform 0.5s ease;
+}
+
+.slide{
+  flex:0 0 100%;
+  height:220px;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:20px;
+}
+
+.slide .title{
+  font-size:28px;
+  font-weight:900;
+}
+
+.slide .desc{
+  font-size:16px;
+  opacity:0.92;
+}
+
+/* 화살표 */
+.carousel-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  border:none;
+  width:42px;
+  height:42px;
+  border-radius:999px;
+  cursor:pointer;
+  background:rgba(255,255,255,0.22);
+  color:#fff;
+  font-size:18px;
+  font-weight:900;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:0.2s;
+  backdrop-filter: blur(6px);
+}
+
+.carousel-btn:hover{
+  background:rgba(255,255,255,0.32);
+}
+
+.carousel-btn.prev{ left:14px; }
+.carousel-btn.next{ right:14px; }
+
+/* 닷 */
+.dots{
+  position:absolute;
+  left:50%;
+  bottom:12px;
+  transform:translateX(-50%);
+  display:flex;
+  gap:8px;
+}
+
+.dot{
+  width:9px;
+  height:9px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.65);
+  background:rgba(255,255,255,0.25);
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.dot.active{
+  width:22px;
+  background:rgba(255,255,255,0.9);
+}
+
+/* =========================
+   MAIN GRID
+========================= */
+.main{
+  display:grid;
+  grid-template-columns:2fr 1.5fr 1.2fr;
+  gap:20px;
+  padding:0 60px 60px 60px;
+}
+
+.box{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* 게시판 */
+.board{
+  min-height:300px;
+}
+
+/* 논문 서칭 */
+.search-section{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.search-section h2{
+  margin-bottom:20px;
+}
+
+.search-box{
+  display:flex;
+  gap:10px;
+  width:100%;
+  justify-content:center;
+}
+
+.search-box input{
+  width:70%;
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:6px;
+}
+
+.search-box button{
+  padding:12px 20px;
+  background:#1e40af;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* 오른쪽 영역 */
+.side{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+/* 시간표 공통 */
+.time-list{
+  list-style:none;
+  margin-top:10px;
+}
+
+.time-list li{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  border-bottom:1px solid #eee;
+  font-size:14px;
+}
+
+/* =========================
+   반응형
+========================= */
+@media(max-width:1100px){
+  .main{ grid-template-columns:1fr; }
+  .carousel{ margin:24px 16px 14px 16px; }
+  .top-bar{ padding:14px 16px; }
+  .mega-container{ padding:18px 16px 24px 16px; }
+  nav ul{ gap:16px; }
+  nav a{ font-size:18px; padding:14px 4px; }
+}
+
+@media(max-width:760px){
+  /* 모바일에서는 메뉴 줄바꿈될 수 있어서 간격/크기 조금 더 */
+  .logo{ font-size:22px; }
+  .auth a{ font-size:14px; padding:9px 12px; }
+  .mega-inner{
+    grid-template-columns:repeat(2, minmax(140px, 200px));
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <div class="logo">로고</div>
+
+    <nav aria-label="메인 메뉴">
+      <ul>
+        <li><a href="#">소개</a></li>
+        <li><a href="#">논문</a></li>
+        <li><a href="#">자료실</a></li>
+        <li><a href="#">커뮤니티</a></li>
+      </ul>
+    </nav>
+
+    <div class="auth">
+      <a href="#">로그인</a>
+      <a href="#">회원가입</a>
+    </div>
+  </div>
+
+  <!-- 메가메뉴 (중앙 정렬) -->
+  <div class="mega-menu" aria-label="메가 메뉴">
+    <div class="mega-container">
+      <div class="mega-inner">
+        <div>
+          <h4>카테고리1</h4>
+          <ul>
+            <li>메뉴1</li>
+            <li>메뉴2</li>
+            <li>메뉴3</li>
+          </ul>
+        </div>
+        <div>
+          <h4>카테고리2</h4>
+          <ul>
+            <li>메뉴1</li>
+            <li>메뉴2</li>
+          </ul>
+        </div>
+        <div>
+          <h4>카테고리3</h4>
+          <ul>
+            <li>메뉴1</li>
+            <li>메뉴2</li>
+          </ul>
+        </div>
+        <div>
+          <h4>카테고리4</h4>
+          <ul>
+            <li>메뉴1</li>
+            <li>메뉴2</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 자동 캐러셀 -->
+<section class="carousel" id="carousel">
+  <div class="carousel-track" id="track">
+    <div class="slide">
+      <div class="title">슬라이드 1</div>
+      <div class="desc">추천 논문 / 인기 키워드를 확인해보세요</div>
+    </div>
+    <div class="slide">
+      <div class="title">슬라이드 2</div>
+      <div class="desc">논문 검색을 더 빠르고 쉽게</div>
+    </div>
+    <div class="slide">
+      <div class="title">슬라이드 3</div>
+      <div class="desc">자료실과 커뮤니티까지 한 번에</div>
+    </div>
+  </div>
+
+  <button class="carousel-btn prev" type="button" aria-label="이전 슬라이드">‹</button>
+  <button class="carousel-btn next" type="button" aria-label="다음 슬라이드">›</button>
+
+  <div class="dots" id="dots" aria-label="슬라이드 선택"></div>
+</section>
+
+<section class="main">
+  <!-- 게시판 -->
+  <div class="box board">
+    <h3>게시판</h3>
+    <p>공지사항 / 최신글</p>
+  </div>
+
+  <!-- 논문 서칭 -->
+  <div class="box search-section">
+    <h2>논문서칭</h2>
+    <div class="search-box">
+      <input type="text" placeholder="검색어 입력" />
+      <button>검색</button>
+    </div>
+  </div>
+
+  <!-- 오른쪽 -->
+  <div class="side">
+    <div class="box">
+      <h3>🚌 버스 시간표</h3>
+      <ul class="time-list">
+        <li><span>08:00</span><span>학교행</span></li>
+        <li><span>09:30</span><span>학교행</span></li>
+        <li><span>11:00</span><span>학교행</span></li>
+        <li><span>13:00</span><span>학교행</span></li>
+        <li><span>15:30</span><span>학교행</span></li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>📅 주간 일정</h3>
+      <ul class="time-list">
+        <li><span>09:00</span><span>강의</span></li>
+        <li><span>11:00</span><span>세미나</span></li>
+        <li><span>14:00</span><span>연구미팅</span></li>
+        <li><span>16:00</span><span>과제 제출</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const carousel = document.getElementById("carousel");
+  const track = document.getElementById("track");
+  const slides = Array.from(track.children);
+  const prevBtn = carousel.querySelector(".prev");
+  const nextBtn = carousel.querySelector(".next");
+  const dotsWrap = document.getElementById("dots");
+
+  let index = 0;
+  const intervalMs = 3500;
+  let timer = null;
+
+  // dots 생성
+  slides.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "dot" + (i === 0 ? " active" : "");
+    b.setAttribute("aria-label", `${i + 1}번 슬라이드`);
+    b.addEventListener("click", () => goTo(i, true));
+    dotsWrap.appendChild(b);
+  });
+
+  const dots = Array.from(dotsWrap.children);
+
+  function update() {
+    track.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle("active", i === index));
+  }
+
+  function goTo(i, userAction = false) {
+    index = (i + slides.length) % slides.length;
+    update();
+    if (userAction) restart();
+  }
+
+  function next(userAction = false) { goTo(index + 1, userAction); }
+  function prev(userAction = false) { goTo(index - 1, userAction); }
+
+  function start() {
+    stop();
+    timer = setInterval(() => next(false), intervalMs);
+  }
+
+  function stop() {
+    if (timer) clearInterval(timer);
+    timer = null;
+  }
+
+  function restart() {
+    start();
+  }
+
+  // 버튼
+  nextBtn.addEventListener("click", () => next(true));
+  prevBtn.addEventListener("click", () => prev(true));
+
+  // 마우스 올리면 정지(원하면 이 줄 제거)
+  carousel.addEventListener("mouseenter", stop);
+  carousel.addEventListener("mouseleave", start);
+
+  // 키보드 (좌/우)
+  carousel.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") next(true);
+    if (e.key === "ArrowLeft") prev(true);
+  });
+  carousel.tabIndex = 0; // 포커스 가능
+
+  // 시작
+  update();
+  start();
+})();
+</script>
+
+</body>
+</html>

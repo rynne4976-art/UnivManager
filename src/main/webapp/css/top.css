@@ -1,0 +1,167 @@
+@charset "UTF-8";
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Noto Sans KR", sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+h2{
+    font-size:1.5rem; 
+}
+
+h3{
+    font-size:1.25rem;
+}
+
+p{
+    font-size:1rem;
+}
+span{
+	display:flex;
+	color:white;
+}
+
+/* =========================
+   TOP
+========================= */
+header{
+    position:relative;
+    background:linear-gradient(135deg,#3b82f6,#1e40af);
+    border-bottom:1px solid #ddd;
+    z-index:100;
+}
+
+.logo-area{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:25px 0 10px 0;
+}
+
+.logo{
+	text-decoration:none;
+    font-size:2.6rem; 
+    font-weight:900;
+    color:white;
+    letter-spacing:0.125rem;
+}
+.top-bar{
+    position:relative;
+    display:flex;
+    align-items:center;
+    padding:10px 60px 20px 60px;
+}
+
+
+
+nav{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:6rem;
+}
+
+nav a:hover,
+nav a:focus{
+  opacity:1;
+} 
+
+nav a{
+  text-decoration:none;
+  color:white;
+  font-size:1.3rem;
+  font-weight:700;
+  padding:1rem 0;
+  display:block;
+  position:relative;
+  opacity:0.95;
+}
+
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:10px;
+  width:0%;
+  height:3px;
+  background:rgba(255,255,255,0.9);
+  transition:0.25s;
+  border-radius:999px;
+}
+
+nav a:hover::after,
+nav a:focus::after{
+  width:100%;
+}
+
+/* 오른쪽: 로그인 */
+.auth{
+    margin-left:auto;
+}
+
+.auth a{
+  text-decoration:none;
+  color:white;
+  font-weight:700;
+  font-size:0.8rem;
+  padding:10px 14px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.35);
+  background:rgba(255,255,255,0.08);
+  transition:0.2s;
+}
+
+.auth a:hover,
+.auth a:focus{
+  background:rgba(255,255,255,0.16);
+  border-color:rgba(255,255,255,0.55);
+}
+
+
+/* =========================
+   MEGA MENU
+========================= */
+.mega-menu{
+  position:absolute;
+  left:0;
+  width:100%;
+  background:#fff;
+  overflow:hidden;
+  max-height:0;
+  transition:0.35s ease;
+  border-top:1px solid #eee;
+  box-shadow:0 10px 24px rgba(0,0,0,0.08);
+}
+
+/* header:hover .mega-menu{
+    max-height:500px;
+} */
+
+.mega-inner{
+    padding:30px 60px;
+    display:grid;
+    grid-template-columns:repeat(4,200px);
+    justify-content:center;
+    gap:20px;
+}
+
+.mega-inner h4{
+    margin-bottom:10px;
+}
+
+.mega-inner li{
+    list-style:none;
+    margin-bottom:8px;
+    color:#555;
+    font-size:14px;
+}
