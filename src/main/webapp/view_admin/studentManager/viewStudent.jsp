@@ -84,7 +84,7 @@
             <div id="back-link">
                 <a href="${pageContext.request.contextPath}/student/viewStudentList.do"><i class="fas fa-arrow-left"></i> 목록으로 돌아가기</a>
             </div>
-        <%
+        <% 
             } else {
         %>
             <table id="student-detail-table">
