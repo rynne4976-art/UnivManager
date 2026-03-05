@@ -51,15 +51,16 @@
 
   <!-- 오른쪽 -->
   <div class="side">
+    <div class="box">		
+        <h3>🚌 버스 시간표</h3>
+        <div id="busList"></div>
+    </div>
+
     <div class="box">
-      <h3>🚌 버스 시간표</h3>
-      <ul class="time-list">
-        <li><span>08:00</span><span>학교행</span></li>
-        <li><span>09:30</span><span>학교행</span></li>
-        <li><span>11:00</span><span>학교행</span></li>
-        <li><span>13:00</span><span>학교행</span></li>
-        <li><span>15:30</span><span>학교행</span></li>
-      </ul>
+        <h3>🎓 수업 종료 후 추천</h3>
+        <input type="time" id="endTime">
+        <button onclick="recommendBus()">확인</button>
+        <div id="recommendResult"></div>
     </div>
 
     <div class="box">

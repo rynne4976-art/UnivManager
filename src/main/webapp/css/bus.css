@@ -1,0 +1,61 @@
+/* ================= 버스 시간표 ================= */
+
+#busList{
+    max-height:300px;
+    overflow-y:auto;
+}
+
+.bus-header,
+.bus-row{
+    display:grid;
+    grid-template-columns:70px 1fr 70px 1fr;
+    padding:10px 5px;
+    text-align:center;
+}
+
+.bus-header{
+    font-weight:600;
+    border-bottom:2px solid #ddd;
+    background:#f8fafc;
+}
+
+.bus-row{
+    border-bottom:1px solid #eee;
+}
+
+.time{
+    font-weight:600;
+    font-size:14px;
+}
+
+.routes{
+    display:flex;
+    gap:6px;
+    justify-content:center;
+    flex-wrap:nowrap;
+}
+
+.bus-pill{
+    background:#dbeafe;
+    padding:4px 8px;
+    border-radius:8px;
+    font-size:12px;
+    white-space:nowrap;
+}
+
+.recommend-box{
+    margin-top:10px;
+    padding:12px;
+    border-radius:10px;
+    background:#eef6ff;
+    font-size:14px;
+}
+
+.no-bus{
+    color:red;
+    margin-top:8px;
+}
+
+@media(max-width:1100px){
+    .main{ grid-template-columns:1fr; }
+}
